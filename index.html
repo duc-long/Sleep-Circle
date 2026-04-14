@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Circle - Phân tích giấc ngủ chuyên sâu</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Mermaid -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- HTML2Canvas -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body class="wide-theme">
+    <main class="dashboard-root">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-row">
+                <i data-lucide="moon" class="icon-accent"></i>
+                <div class="title-group">
+                    <h1>Sleep Circle</h1>
+                    <span class="version">v5.0 Responsive Wide</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="toggle-group">
+                    <button class="toggle-btn active" data-mode="wake">Mục tiêu thức</button>
+                    <button class="toggle-btn" data-mode="sleep">Mục tiêu ngủ</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Input -->
+        <section class="control-card">
+            <div class="input-grid">
+                <div class="input-box main-time">
+                    <div class="label-row">
+                        <label id="main-time-label">Mục tiêu thức dậy</label>
+                        <button id="current-time-btn" class="text-link hidden">Lấy giờ hiện tại</button>
+                    </div>
+                    <input type="time" id="time-input" value="06:30" step="60">
+                </div>
+                <div class="input-box side-onset">
+                    <div class="label-row">
+                        <label>Độ trễ vào giấc</label>
+                        <span id="onset-val">15ph</span>
+                    </div>
+                    <input type="range" id="onset-range" min="0" max="45" value="15">
+                </div>
+            </div>
+        </section>
+
+        <!-- 24h Results Grid -->
+        <section class="results-section">
+            <div class="section-header">
+                <h3>Phân tích đa chu kỳ (24h)</h3>
+                <button id="download-btn" class="icon-btn" title="Tải xuống báo cáo">
+                    <i data-lucide="camera"></i>
+                </button>
+            </div>
+            <div class="wide-grid" id="result-grid">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Bottom Insights -->
+        <div class="insights-row">
+            <section class="advice-card">
+                <div class="advice-header">
+                    <i data-lucide="heart-pulse"></i>
+                    <span>Tư vấn hồi phục</span>
+                </div>
+                <div class="advice-content">
+                    <p>Giấc ngủ đêm qua của bạn thế nào?</p>
+                    <div class="btn-cluster">
+                        <button class="nap-btn" data-hours="5">Thiếu hụt</button>
+                        <button class="nap-btn" data-hours="8">Đủ giấc</button>
+                    </div>
+                    <div id="nap-result" class="hint-box hidden"></div>
+                </div>
+            </section>
+
+            <section class="advanced-section">
+                <button class="collapse-trigger" id="expand-chart">
+                    <span>Phân tích biểu đồ kỹ thuật</span>
+                    <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="collapse-content" id="analysis-content">
+                    <div class="chart-box">
+                        <canvas id="sleep-chart"></canvas>
+                    </div>
+                    <div id="mermaid-flow" class="mermaid">
+                        flowchart LR
+                        A[Thiếu hụt?] -->|Có| B{Thời điểm?}
+                        B -->|Trưa| C[Ngủ bù 20-30ph]
+                        B -->|Chiều| D[Nghỉ ngơi]
+                        A -->|Không| E[Ngủ đủ]
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Sleep Circle. Chuẩn mực 24h. Tối ưu hóa trên mọi thiết bị.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+        mermaid.initialize({ startOnLoad: true, theme: 'dark', flowchart: { curve: 'basis' } });
+    </script>
+</body>
+</html>
